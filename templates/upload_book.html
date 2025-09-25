@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Upload Book - BookHub{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+  <div class="bg-white rounded-xl shadow-lg p-8 animate-slide-up">
+    <h2 class="text-2xl font-bold text-center text-green-600 mb-6">📤 Upload a New Book</h2>
+    <form method="POST" enctype="multipart/form-data" class="space-y-6">
+      {% csrf_token %}
+
+      <div>
+        <label class="block text-gray-700">Book Name</label>
+        <input type="text" name="book_name" class="w-full mt-1 px-3 py-2 border rounded-lg focus:ring-green-500 focus:border-green-500" required>
+      </div>
+
+      <div>
+        <label class="block text-gray-700">Author</label>
+        <input type="text" name="author" class="w-full mt-1 px-3 py-2 border rounded-lg focus:ring-green-500 focus:border-green-500" required>
+      </div>
+
+      <div>
+        <label class="block text-gray-700">Description</label>
+        <textarea name="description" rows="4" class="w-full mt-1 px-3 py-2 border rounded-lg focus:ring-green-500 focus:border-green-500" required></textarea>
+      </div>
+
+      <div>
+        <label class="block text-gray-700">Category</label>
+        <select name="category" class="w-full mt-1 px-3 py-2 border rounded-lg focus:ring-green-500 focus:border-green-500" required>
+          {% for key, value in categories %}
+          <option value="{{ key }}">{{ value }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-gray-700">Cover Image (optional)</label>
+        <input type="file" name="cover_image" class="w-full mt-1">
+      </div>
+
+      <div>
+        <label class="block text-gray-700">Book File (PDF, DOC, etc.)</label>
+        <input type="file" name="contents" class="w-full mt-1" required>
+      </div>
+
+      <button type="submit" class="w-full py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition shadow-md hover:shadow-lg">
+        Upload Book
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}
